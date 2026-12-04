@@ -2,10 +2,16 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 body {
-  min-height: 100dvh; /* Fixes mobile browser address-bar height issues */
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  padding: 16px;
+  padding: clamp(8px, 3vw, 20px);
   background-color: black;
   background-image: url("/static/images/background.jpeg");
   background-size: cover;
@@ -17,79 +23,97 @@ body {
   align-items: center;
   color: white;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
-  font-weight: lighter;
-  overflow-x: hidden; /* Prevents accidental side-scrolling on phones */
+  font-weight: 300;
+}
+
+/* Match both icon class names used in the page and earlier styles. */
+.icon-left,
+.left-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 8px;
+}
+
+.icon-left img,
+.left-icon img {
+  display: block;
+  width: min(28vw, 120px);
+  height: auto;
+}
+
+header {
+  width: 100%;
 }
 
 h1 {
+  max-width: 100%;
+  margin: 12px 0;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: clamp(1.5rem, 6vw, 2.5rem); /* Scales text size smoothly for phones */
-  margin: 12px 0;
-  max-width: 100%;
+  font-size: clamp(1.35rem, 7vw, 2.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-.left-icon {
-  display: flex;
-  flex-wrap: wrap; /* Lets items wrap to a new line if a phone is very narrow */
-  justify-content: center;
-  align-items: center;
-  gap: clamp(10px, 4vw, 20px);
-  padding: clamp(12px, 4vw, 24px);
-  width: 100%;
+.animated-highlight {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 0.1em 0.3em;
+  color: green;
+  animation: textFade 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
 }
 
-.info-container {
-  width: 100%;
-  max-width: 420px; /* Fits phones nicely while looking great on computers */
-  margin: 16px auto;
-  padding: clamp(16px, 5vw, 32px);
-  border: 3px solid white;
-  border-radius: 16px;
-  background: rgba(0, 0, 100, 0.2);
+.animated-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: expandBox 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
 }
 
-.info-container ul {
+/* The lists themselves have this class in the page HTML. */
+ul.info-container {
+  width: min(100%, 34rem);
+  margin: 8px 0 16px;
+  padding: 10px 12px;
+  border: 2px solid white;
+  border-radius: 12px;
+  background: rgba(0, 0, 100, 0.35);
   list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .info-container li {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 44px; /* Ensures space for the bee icon */
-  margin: 14px 0;
-  padding-left: 52px;
+  margin: 8px 0;
+  padding-left: 34px;
   color: white;
   font-family: "Roboto Thin", Roboto, Arial, sans-serif;
-  font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+  font-size: clamp(0.9rem, 3.8vw, 1rem);
   line-height: 1.4;
-  font-weight: lighter;
-  overflow-wrap: break-word;
+  font-weight: 300;
+  overflow-wrap: anywhere;
 }
 
 .info-container li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 50%;
-  transform: translateY(-50%); /* Centers the bee vertically next to the text */
-  width: 40px;
-  height: 40px;
-  background-image: url("/static/images/bee.png");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+  top: 0.1em;
+  width: 25px;
+  height: 25px;
+  background: url("/static/images/bee.png") center / contain no-repeat;
 }
 
 .thick-outline-5px {
   color: white;
-  text-shadow:
-    -3px -3px 0 #000, 0 -3px 0 #000, 3px -3px 0 #000,
-    -3px 0 0 #000, 3px 0 0 #000,
-    -3px 3px 0 #000, 0 3px 0 #000, 3px 3px 0 #000;
+  text-shadow: -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000,
+    -2px 0 0 #000, 2px 0 0 #000,
+    -2px 2px 0 #000, 0 2px 0 #000, 2px 2px 0 #000;
 }
 
 @keyframes expandBox {
@@ -100,6 +124,26 @@ h1 {
 @keyframes textFade {
   from { color: white; }
   to { color: seagreen; }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 8px;
+  }
+
+  ul.info-container {
+    padding: 8px 10px;
+  }
+
+  .info-container li {
+    padding-left: 30px;
+    font-size: 0.9rem;
+  }
+
+  .info-container li::before {
+    width: 22px;
+    height: 22px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
