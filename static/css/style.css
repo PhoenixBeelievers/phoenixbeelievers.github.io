@@ -1,5 +1,5 @@
 body {
-  background-image: url("/static/images/background.jpeg");
+  background-image: url("background.jpeg");
   background-size: cover;          /* Changed from 30cm to fill the screen */
   background-position: center;
   background-repeat: no-repeat;
