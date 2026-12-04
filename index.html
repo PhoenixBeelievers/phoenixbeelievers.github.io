@@ -68,6 +68,8 @@
 <!-- Bee Animation Styles -->
 <style>
 .flying-bee {
+	top: 0;
+	left: 0;
 position: fixed;
 font-size: 24px;
 pointer-events: none; /* Lets users click links underneath the bees */
@@ -96,7 +98,7 @@ for (let i = 0; i < beeCount; i++) {
 
 function moveBee(bee) {
 // Calculate random coordinates within the visible window
-const maxX = window.innerWidth;
+const maxX = window.innerWidth - 40;
 const maxY = window.innerHeight - 40;
 const randomX = Math.floor(Math.random() * maxX);
 const randomY = Math.floor(Math.random() * maxY);
