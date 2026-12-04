@@ -92,7 +92,7 @@ h1 {
   top: 0.1em;
   width: 25px;
   height: 25px;
-  background: url("../images/bee.png") center / contain no-repeat;
+  background: url("bee.png") center / contain no-repeat;
 }
 
 .thick-outline-5px {
