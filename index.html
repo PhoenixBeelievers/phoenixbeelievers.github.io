@@ -72,14 +72,14 @@
   top: 0;
   left: 0;
   width: 32px;               /* Required so the background image renders */
-  height: 32px;              /* Required so the background image renders */
+  height: 16px;              /* Required so the background image renders */
   background-image: url("bee.png");
   background-size: contain;  /* Scales bee.png cleanly to fit the box */
   background-repeat: no-repeat;
   background-position: center;
-  opacity: 0.35;             /* Replaces 'color' to make the PNG semi-transparent */
+  
   pointer-events: none;      /* Lets users click links underneath the bees */
-  z-index: -1;                /* Use 1 instead of -1 so page backgrounds don't hide it */
+  z-index: 1;                
   transition: transform 3s ease-in-out;
   will-change: transform;
 }
@@ -123,5 +123,6 @@ setTimeout(() => moveBee(bee), nextMoveDelay);
 }
 });
 </script>
+</html>
 
 </html>
