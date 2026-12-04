@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   for (let i = 0; i < beeCount; i++) {
     const bee = document.createElement("div");
     bee.className = "flying-bee";
-
+	bee.innerText = "        " 
     // 1. Place each bee at a random starting spot immediately (without transition)
     const startX = Math.floor(Math.random() * (window.innerWidth - 40));
     const startY = Math.floor(Math.random() * (window.innerHeight - 40));
