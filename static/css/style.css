@@ -1,133 +1,142 @@
-body {
-  background-image: url("background.jpeg");
-  background-size: cover;          /* Changed from 30cm to fill the screen */
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;   /* Doesn't Scrolls along with the page */
-    background-color: black;
-  margin: 0;                       /* Removes default white browser border */
+* {
+  box-sizing: border-box;
+}
 
-  /* Centers all direct children horizontally */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 12px;
+  background: black url("../images/background.jpeg") center / cover no-repeat;
+  color: white;
+  font-family: "Roboto", Helvetica, Arial, sans-serif;
+  font-weight: 300;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
 
-  color: white;
-  font-family: "Roboto", helvetica, arial, sans-serif;
-  font-weight: lighter;
+.icon-left {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 8px;
 }
-.left-icon {
- 	display: flex;
-  	align-items: left;
-  	gap: 20px; 
-	padding: 1cm 1cm;
+
+.icon-left img {
+  width: min(28vw, 120px);
+  height: auto;
 }
+
+header {
+  width: 100%;
+}
+
 h1 {
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 120px;
+  max-width: 100%;
+  margin: 12px 0;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.35rem, 7vw, 2.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .animated-highlight {
-    position: relative;
-    display: inline-block; /* Shrinks the box to fit the text width */
-    z-index: 1;
-    font-family: Arial, Helvetica, sans-serif;
-    padding: 0.1em 0.3em;
-    color: green;
-    animation: textFade 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 0.1em 0.3em;
+  color: green;
+  animation: textFade 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
 }
 
 .animated-highlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    z-index: -1; /* Places the box behind the text */
-
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: expandBox 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
-}
-
-@keyframes expandBox {
-    from {
-        transform: scaleX(0);
-    }
-    to {
-        transform: scaleX(1);
-    }
-}
-
-@keyframes textFade {
-    from {
-        color: white;
-    }
-    to {
-        color: seagreen;
-    }
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: expandBox 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
 }
 
 .info-container {
-    border: 5px solid white;
-    border-radius: 16px;
-    background: rgba(0, 0, 100, 0.2);
-
-    width: 25cm;
-    padding: 1cm 1cm;
-    margin: 1cm 1cm;
-
-    ul {
-        list-style-type: none; /* Removes default bullets */
-        padding-left: 0;
-    }
-
-    li {
-        position: relative;
-        padding-left: 70px; /* Creates space for the larger icon */
-        .thick-outline-5px {
-  color: white;
-  text-shadow:
-    /* Outer 5px ring (16 points for smooth rounded corners) */
-     0px -5px 0 #000,
-     2px -5px 0 #000,
-     4px -4px 0 #000,
-     5px -2px 0 #000,
-     5px  0px 0 #000,
-     5px  2px 0 #000,
-     4px  4px 0 #000,
-     2px  5px 0 #000,
-     0px  5px 0 #000,
-    -2px  5px 0 #000,
-    -4px  4px 0 #000,
-    -5px  2px 0 #000,
-    -5px  0px 0 #000,
-    -5px -2px 0 #000,
-    -4px -4px 0 #000,
-    -2px -5px 0 #000,
-    /* Inner 3px ring (prevents hollow gaps on thin fonts) */
-    -3px -3px 0 #000,
-     3px -3px 0 #000,
-    -3px  3px 0 #000,
-     3px  3px 0 #000;
+  width: min(100%, 34rem);
+  margin: 8px 0 16px;
+  padding: 10px 12px;
+  border: 2px solid white;
+  border-radius: 12px;
+  background: rgba(0, 0, 100, 0.35);
+  list-style: none;
 }
 
-        font-size: 35px !important;
-        margin: 15px;
-        color: white;
-        font-family: "Roboto Thin", roboto, Dubai, Arial, "Sans Serif Collection", serif;
-        font-weight: lighter;
+.info-container li {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 34px;
+  color: white;
+  font-family: "Roboto Thin", Roboto, Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  font-weight: 300;
+  overflow-wrap: anywhere;
+}
 
-        &::before {
-            content: "";
-            position: absolute;
-            left: -1cm;
-            top: 8px; /* Adjust this value to center the icon with the first line of text */
-            width: 2cm;  /* Sized to match 35px font */
-            height: 2cm; /* Sized to match 35px font */
-            background-image: url("/static/images/bee.png");
-            background-size: contain;
-            background-repeat: no-repeat;
-        }
-    }
+.info-container li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: 25px;
+  height: 25px;
+  background: url("../images/bee.png") center / contain no-repeat;
+}
+
+.thick-outline-5px {
+  color: white;
+  text-shadow: -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000,
+    -2px 0 0 #000, 2px 0 0 #000,
+    -2px 2px 0 #000, 0 2px 0 #000, 2px 2px 0 #000;
+}
+
+@keyframes expandBox {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes textFade {
+  from { color: white; }
+  to { color: seagreen; }
+}
+
+@media (max-width: 380px) {
+  body {
+    padding: 8px;
+  }
+
+  .info-container {
+    padding: 8px 10px;
+  }
+
+  .info-container li {
+    padding-left: 30px;
+    font-size: 0.9rem;
+  }
+
+  .info-container li::before {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-highlight,
+  .animated-highlight::before {
+    animation: none;
+  }
+
+  .animated-highlight {
+    color: seagreen;
+  }
 }
