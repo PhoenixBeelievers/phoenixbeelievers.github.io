@@ -71,58 +71,60 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 32px;               /* Required so the background image renders */
-  height: 16px;              /* Required so the background image renders */
+  width: 32px;
+  height: 16px;
   background-image: url("bee.png");
-  background-size: contain;  /* Scales bee.png cleanly to fit the box */
+  background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  
-  pointer-events: none;      /* Lets users click links underneath the bees */
-  z-index: 1;                
+  pointer-events: none;
+  z-index: 1;
   transition: transform 3s ease-in-out;
   will-change: transform;
 }
-
 </style>
 
 <!-- Bee Animation Script -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-const beeCount = 5; // Change this number for more or fewer bees
-const bees = [];
+  const beeCount = 5;
 
-for (let i = 0; i < beeCount; i++) {
-	const bee = document.createElement("div");
-	bee.className = "flying-bee";
-	
-	document.body.appendChild(bee);
-	bees.push(bee);
-	
-	// Start each bee at a random position
-	moveBee(bee);
-}
+  for (let i = 0; i < beeCount; i++) {
+    const bee = document.createElement("div");
+    bee.className = "flying-bee";
 
-function moveBee(bee) {
-// Calculate random coordinates within the visible window
-const maxX = window.innerWidth - 40;
-const maxY = window.innerHeight - 40;
-const randomX = Math.floor(Math.random() * maxX);
-const randomY = Math.floor(Math.random() * maxY);
+    // 1. Place each bee at a random starting spot immediately (without transition)
+    const startX = Math.floor(Math.random() * (window.innerWidth - 40));
+    const startY = Math.floor(Math.random() * (window.innerHeight - 40));
+    bee.dataset.x = startX;
+    bee.style.transform = `translate(${startX}px, ${startY}px)`;
 
-// Flip the bee horizontally depending on flight direction
-const currentX = bee.dataset.x ? parseFloat(bee.dataset.x) : 0;
-const scaleX = randomX > currentX ? -1 : 1; // Emoji faces left by default
+    document.body.appendChild(bee);
 
-bee.dataset.x = randomX;
-bee.style.transform = `translate(${randomX}px, ${randomY}px) scaleX(${scaleX})`;
+    // 2. Wait two animation frames so the browser registers the starting position before flying
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => moveBee(bee));
+    });
+  }
 
-// Schedule the next movement at a random interval (between 2 and 4 seconds)
-const nextMoveDelay = Math.random() * 2000 + 2000;
-setTimeout(() => moveBee(bee), nextMoveDelay);
-}
+  function moveBee(bee) {
+    const maxX = Math.max(0, window.innerWidth - 40);
+    const maxY = Math.max(0, window.innerHeight - 40);
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    const currentX = parseFloat(bee.dataset.x);
+    // Use -1 when moving right if bee.png faces left; swap to (randomX < currentX ? -1 : 1) if bee.png faces right
+    const scaleX = randomX > currentX ? -1 : 1;
+
+    bee.dataset.x = randomX;
+    bee.style.transform = `translate(${randomX}px, ${randomY}px) scaleX(${scaleX})`;
+
+    const nextMoveDelay = Math.random() * 2000 + 2000;
+    setTimeout(() => moveBee(bee), nextMoveDelay);
+  }
 });
 </script>
-</html>
+
 
 </html>
