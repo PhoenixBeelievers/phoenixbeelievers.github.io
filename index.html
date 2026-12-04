@@ -65,4 +65,54 @@
 	<li>The likelihood of birds visiting your yard increases.</li>
 </ul>
 </body>
+<!-- Bee Animation Styles -->
+<style>
+.flying-bee {
+position: fixed;
+font-size: 24px;
+pointer-events: none; /* Lets users click links underneath the bees */
+z-index: 9999;
+transition: transform 3s ease-in-out;
+will-change: transform;
+}
+</style>
+
+<!-- Bee Animation Script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const beeCount = 5; // Change this number for more or fewer bees
+const bees = [];
+
+for (let i = 0; i < beeCount; i++) {
+	const bee = document.createElement("div");
+	bee.className = "flying-bee";
+	bee.textContent = "🐝";
+	document.body.appendChild(bee);
+	bees.push(bee);
+	
+	// Start each bee at a random position
+	moveBee(bee);
+}
+
+function moveBee(bee) {
+// Calculate random coordinates within the visible window
+const maxX = window.innerWidth - 40;
+const maxY = window.innerHeight - 40;
+const randomX = Math.floor(Math.random() * maxX);
+const randomY = Math.floor(Math.random() * maxY);
+
+// Flip the bee horizontally depending on flight direction
+const currentX = bee.dataset.x ? parseFloat(bee.dataset.x) : 0;
+const scaleX = randomX > currentX ? -1 : 1; // Emoji faces left by default
+
+bee.dataset.x = randomX;
+bee.style.transform = `translate(${randomX}px, ${randomY}px) scaleX(${scaleX})`;
+
+// Schedule the next movement at a random interval (between 2 and 4 seconds)
+const nextMoveDelay = Math.random() * 2000 + 2000;
+setTimeout(() => moveBee(bee), nextMoveDelay);
+}
+});
+</script>
+
 </html>
