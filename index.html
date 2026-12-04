@@ -79,7 +79,7 @@
   background-position: center;
   opacity: 0.35;             /* Replaces 'color' to make the PNG semi-transparent */
   pointer-events: none;      /* Lets users click links underneath the bees */
-  z-index: 1;                /* Use 1 instead of -1 so page backgrounds don't hide it */
+  z-index: -1;                /* Use 1 instead of -1 so page backgrounds don't hide it */
   transition: transform 3s ease-in-out;
   will-change: transform;
 }
