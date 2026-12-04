@@ -74,6 +74,7 @@
 font-size: 24px;
 pointer-events: none; /* Lets users click links underneath the bees */
 z-index: -1;
+	background-image: url("bee.png");
 transition: transform 3s ease-in-out;
 will-change: transform;
 	color: rgba(255,255,255, 0.35)
@@ -89,7 +90,7 @@ const bees = [];
 for (let i = 0; i < beeCount; i++) {
 	const bee = document.createElement("div");
 	bee.className = "flying-bee";
-	bee.innerText = "<img href='bee.png'>";
+	
 	document.body.appendChild(bee);
 	bees.push(bee);
 	
