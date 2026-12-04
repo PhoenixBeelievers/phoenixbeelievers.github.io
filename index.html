@@ -1,130 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<link rel="stylesheet" href="static/css/style.css">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>B</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Beelievers</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    
+    <!-- Bee Animation Styles -->
+    <style>
+        .flying-bee {
+            top: 0;
+            left: 0;
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none; /* Lets users click links underneath the bees */
+            z-index: 9999;
+            transition: transform 3s ease-in-out;
+            will-change: transform;
+        }
+    </style>
 </head>
 <body>
-<div class="icon-left">
-<img src="static/css/logo.jpeg"
-     alt="Logo"
-     style="max-width: 10%">
-</div>
-<header>
+    <div class="icon-left">
+        <img src="static/css/logo.jpeg" alt="Phoenix Beelievers Logo" style="max-width: 10%;">
+    </div>
 
+    <header>
+        <h1 class="animated-highlight">PHOENIX<br>BEELIEVERS</h1>
+    </header>
 
+    <main>
+        <h2>Why the bees need help</h2>
+        <ul class="info-container">
+            <li>Their habitats are being destroyed by urban development.</li>
+            <li>Parasites and diseases are causing bees to get sick and die, and the infection can spread to other bees and hives.</li>
+            <li>Air pollution causes the bees to have difficulties finding flowers.</li>
+            <li>Climate change and extreme weather disrupt spring emergence and hibernation.</li>
+        </ul>
 
-	<h1 class="animated-highlight">PHOENIX<br>BEELIEVERS</h1>
-</header>
-<h1>Why the bees need help.</h1>
+        <h2>How you can help</h2>
+        <ul class="info-container">
+            <li>Plant native flowers outside in your garden.</li>
+            <li>Choose flowers that bloom in early spring and late fall so bees have food all season.</li>
+            <li>Choose open, single-petaled flowers that are native and have an abundance of pollen.</li>
+            <li>Place flowers in groups of three to five of the same species together, as this attracts more bees.</li>
+            <li>Leave undisturbed soil, dead wood, or bare patches for nesting, and provide shallow water sources.</li>
+        </ul>
 
-<ul class="info-container">
+        <h2>What's in it for you?</h2>
+        <ul class="info-container">
+            <li>When you plant flowers, costs and yard maintenance lower.</li>
+            <li>Less mowing and watering of your yard.</li>
+            <li>Your stress levels decline.</li>
+            <li>The air becomes cleaner.</li>
+            <li>Some flowers you plant can be eaten or turned into tea.</li>
+            <li>The likelihood of birds visiting your yard increases.</li>
+        </ul>
+    </main>
 
-	<li>
-		Their habitats are being destroyed by urban development.
-	</li>
-	<li>
-		Parasites and Diseases are causing bees to get sick and die, <br>
-		The infection would spread to other bees/hives.
-	</li>
-	<li>
-		Air Pollution causes the bees to have difficulties finding flowers.
-	</li>
-	<li>
-		Climate change and extreme weather disrupt sping emergence and hibernation.
-	</li>
-</ul>
-<h1>How you can help.</h1>
-<ul class="info-container">
-	<li>
-		Plant native flowers outside in your garden.
-	</li>
-	<li>
-		Choose flowers that bloom in early spring and late fall so bees have food all season
-	</li>
-	<li>
-		Choose open, single petaled flowers that are native and have an abundance of pollen
-	</li>
-	<li>
-		Place flowers in groups of three to five of the same species together, this attracts more bees
-	</li>
-	<li>
-		Leave undisturbed soil,dead wood, or bare patches for nesting, and provide shallow water sources.
-	</li>
-</ul>
-<h1>What's in it for you?</h1>
-<ul class="info-container">
-	<li>When you plant flowers, costs and yard maintenance lower.</li>
-	<li>Less mowing and watering of yard.</li>
-	<li>Your stress levels decline.</li>
-	<li>The air becomes cleaner.</li>
-	<li>Some flowers you plant can be eaten or turned into tea.</li>
-	<li>The likelihood of birds visiting your yard increases.</li>
-</ul>
+    <!-- Bee Animation Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const beeCount = 5; // Change this number for more or fewer bees
+            const bees = [];
+
+            for (let i = 0; i < beeCount; i++) {
+                const bee = document.createElement("div");
+                bee.className = "flying-bee";
+                bee.textContent = "🐝";
+                document.body.appendChild(bee);
+                bees.push(bee);
+                
+                // Start each bee at a random position immediately
+                moveBee(bee);
+            }
+
+            function moveBee(bee) {
+                // Calculate random coordinates within the visible window
+                const maxX = Math.max(0, window.innerWidth - 40);
+                const maxY = Math.max(0, window.innerHeight - 40);
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+
+                // Flip the bee horizontally depending on flight direction
+                const currentX = bee.dataset.x ? parseFloat(bee.dataset.x) : 0;
+                const scaleX = randomX > currentX ? -1 : 1; // Emoji faces left by default
+                
+                bee.dataset.x = randomX;
+                bee.style.transform = `translate(${randomX}px, ${randomY}px) scaleX(${scaleX})`;
+
+                // Schedule the next movement at a random interval (between 2 and 4 seconds)
+                const nextMoveDelay = Math.random() * 2000 + 2000;
+                setTimeout(() => moveBee(bee), nextMoveDelay);
+            }
+        });
+    </script>
 </body>
-<!-- Bee Animation Styles -->
-<style>
-.flying-bee {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 16px;
-  background-image: url("bee.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  pointer-events: none;
-  z-index: 1;
-  transition: transform 3s ease-in-out;
-  will-change: transform;
-}
-</style>
-
-<!-- Bee Animation Script -->
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const beeCount = 5;
-
-  for (let i = 0; i < beeCount; i++) {
-    const bee = document.createElement("div");
-    bee.className = "flying-bee";
-	bee.innerText = "        " 
-    // 1. Place each bee at a random starting spot immediately (without transition)
-    const startX = Math.floor(Math.random() * (window.innerWidth - 40));
-    const startY = Math.floor(Math.random() * (window.innerHeight - 40));
-    bee.dataset.x = startX;
-    bee.style.transform = `translate(${startX}px, ${startY}px)`;
-
-    document.body.appendChild(bee);
-
-    // 2. Wait two animation frames so the browser registers the starting position before flying
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => moveBee(bee));
-    });
-  }
-
-  function moveBee(bee) {
-    const maxX = Math.max(0, window.innerWidth - 40);
-    const maxY = Math.max(0, window.innerHeight - 40);
-    const randomX = Math.floor(Math.random() * maxX);
-    const randomY = Math.floor(Math.random() * maxY);
-
-    const currentX = parseFloat(bee.dataset.x);
-    // Use -1 when moving right if bee.png faces left; swap to (randomX < currentX ? -1 : 1) if bee.png faces right
-    const scaleX = randomX > currentX ? -1 : 1;
-
-    bee.dataset.x = randomX;
-    bee.style.transform = `translate(${randomX}px, ${randomY}px) scaleX(${scaleX})`;
-
-    const nextMoveDelay = Math.random() * 2000 + 2000;
-    setTimeout(() => moveBee(bee), nextMoveDelay);
-  }
-});
-</script>
-
-
 </html>
