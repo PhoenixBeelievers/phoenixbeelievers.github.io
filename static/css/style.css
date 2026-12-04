@@ -1,0 +1,133 @@
+body {
+  background-image: url("/static/images/background.jpeg");
+  background-size: cover;          /* Changed from 30cm to fill the screen */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;   /* Doesn't Scrolls along with the page */
+    background-color: black;
+  margin: 0;                       /* Removes default white browser border */
+
+  /* Centers all direct children horizontally */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  color: white;
+  font-family: "Roboto", helvetica, arial, sans-serif;
+  font-weight: lighter;
+}
+.left-icon {
+ 	display: flex;
+  	align-items: left;
+  	gap: 20px; 
+	padding: 1cm 1cm;
+}
+h1 {
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 120px;
+}
+
+.animated-highlight {
+    position: relative;
+    display: inline-block; /* Shrinks the box to fit the text width */
+    z-index: 1;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 0.1em 0.3em;
+    color: green;
+    animation: textFade 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+}
+
+.animated-highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: -1; /* Places the box behind the text */
+
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: expandBox 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+}
+
+@keyframes expandBox {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes textFade {
+    from {
+        color: white;
+    }
+    to {
+        color: seagreen;
+    }
+}
+
+.info-container {
+    border: 5px solid white;
+    border-radius: 16px;
+    background: rgba(0, 0, 100, 0.2);
+
+    width: 25cm;
+    padding: 1cm 1cm;
+    margin: 1cm 1cm;
+
+    ul {
+        list-style-type: none; /* Removes default bullets */
+        padding-left: 0;
+    }
+
+    li {
+        position: relative;
+        padding-left: 70px; /* Creates space for the larger icon */
+        .thick-outline-5px {
+  color: white;
+  text-shadow:
+    /* Outer 5px ring (16 points for smooth rounded corners) */
+     0px -5px 0 #000,
+     2px -5px 0 #000,
+     4px -4px 0 #000,
+     5px -2px 0 #000,
+     5px  0px 0 #000,
+     5px  2px 0 #000,
+     4px  4px 0 #000,
+     2px  5px 0 #000,
+     0px  5px 0 #000,
+    -2px  5px 0 #000,
+    -4px  4px 0 #000,
+    -5px  2px 0 #000,
+    -5px  0px 0 #000,
+    -5px -2px 0 #000,
+    -4px -4px 0 #000,
+    -2px -5px 0 #000,
+    /* Inner 3px ring (prevents hollow gaps on thin fonts) */
+    -3px -3px 0 #000,
+     3px -3px 0 #000,
+    -3px  3px 0 #000,
+     3px  3px 0 #000;
+}
+
+        font-size: 35px !important;
+        margin: 15px;
+        color: white;
+        font-family: "Roboto Thin", roboto, Dubai, Arial, "Sans Serif Collection", serif;
+        font-weight: lighter;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: -1cm;
+            top: 8px; /* Adjust this value to center the icon with the first line of text */
+            width: 2cm;  /* Sized to match 35px font */
+            height: 2cm; /* Sized to match 35px font */
+            background-image: url("/static/images/bee.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    }
+}
