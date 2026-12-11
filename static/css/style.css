@@ -9,6 +9,7 @@ body {
   padding: 12px;
   
   background: url("background.jpeg");
+  background-size: cover;
   color: white;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
   font-weight: 300;
