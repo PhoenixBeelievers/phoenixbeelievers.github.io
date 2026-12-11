@@ -13,7 +13,7 @@ body {
   margin: 0;
   padding: clamp(8px, 3vw, 20px);
   background-color: black; 
-  background-image: url("background.jpeg");
+  
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -23,6 +23,7 @@ body {
   align-items: center;
   color: white;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
+  background-image: url("background.jpeg");
   font-weight: 300;
 }
 
