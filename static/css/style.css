@@ -8,7 +8,7 @@ body {
   margin: 0;
   padding: 12px;
   
-  background-image: url("background.jpeg");
+  background: url("background.jpeg");
   color: white;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
   font-weight: 300;
